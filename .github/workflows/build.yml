@@ -1,0 +1,22 @@
+name: Build Rootless Tweak
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot git perl unzip curl sudo
+          export THEOS=~/theos
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          bash -c "$(curl -fsSL https://raw[точка]githubusercontent[точка]com/theos/theos/master/bin/install-theos)"
+      - name: Build Tweak
+        run: make package FINALPACKAGE=1
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: CallBG-Posters-deb
+          path: packages/*.deb
