@@ -1,0 +1,9 @@
+Package: com.custom.callbg
+Name: CallBG Posters
+Version: 1.2.0
+Architecture: iphoneos-arm64
+Description: iOS 17 Contact Posters for iOS 15-16 with zoom & preview
+Maintainer: egor333995
+Author: egor333995
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
