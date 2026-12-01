@@ -12,7 +12,7 @@ jobs:
           sudo apt-get install -y fakeroot git perl unzip curl sudo
           export THEOS=~/theos
           echo "THEOS=$THEOS" >> $GITHUB_ENV
-          bash -c "$(curl -fsSL https://raw[точка]githubusercontent[точка]com/theos/theos/master/bin/install-theos)"
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
       - name: Build Tweak
         run: make package FINALPACKAGE=1
       - name: Upload DEB
